@@ -1,0 +1,34 @@
+# GameData.gd
+extends Node
+
+var my_team = "red" # Default
+# MainMenu.gd
+extends Control
+
+func _on_red_button_pressed():
+    GameData.my_team = "red"
+    get_tree().change_scene_to_file("res://world.tscn")
+
+func _on_blue_button_pressed():
+    GameData.my_team = "blue"
+    get_tree().change_scene_to_file("res://world.tscn")
+# World.gd
+extends Node2D
+
+@export var player_scene: PackedScene
+
+func _ready():
+    # This runs immediately when the world loads
+    spawn_local_player()
+
+func spawn_local_player():
+    var player = player_scene.instantiate()
+    
+    # Set the color based on the choice from GameData
+    if GameData.my_team == "red":
+        player.modulate = Color.RED
+    else:
+        player.modulate = Color.BLUE
+        
+    add_child(player)
+    player.position = Vector2(500, 500) # Set starting position
